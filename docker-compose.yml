@@ -7,14 +7,14 @@ services:
     restart: unless-stopped
     environment:
       APP_DATA_DIR: /app/runtime
-      APP_CONFIG_PATH: /app/config.json
+      APP_CONFIG_PATH: /app/runtime/config.json
       APP_LOG_DIR: /app/runtime/logs
-      APP_TEMPLATE_CONFIG_PATH: /app/config.example.json
+      APP_TEMPLATE_CONFIG_PATH: /app/bootstrap/config.json
       APP_HOST: 0.0.0.0
       APP_PORT: "8318"
       APP_ADMIN_TOKEN: ${APP_ADMIN_TOKEN:-}
     volumes:
-      - ./config.json:/app/config.json:ro
+      - ./config.json:/app/bootstrap/config.json:ro
       - ./docker-data/backend:/app/runtime
     ports:
       - "${BACKEND_PORT:-8318}:8318"

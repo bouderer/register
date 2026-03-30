@@ -12,7 +12,7 @@
 ## 服务器 Docker 部署（推荐）
 
 这个仓库现在可以直接在 Linux 服务器上用 Docker Compose 运行。
-由于这是私有仓库，你可以直接把可用的 `config.json` 一起提交，服务器拉代码后无需再手工拷配置。
+由于这是私有仓库，你可以直接把可用的 `config.json` 一起提交，服务器拉代码后首次启动会自动把它复制到运行目录，无需再手工拷配置。
 
 ### 1) 准备配置
 
@@ -28,6 +28,12 @@ BACKEND_PORT=8318
 ```
 
 如果不设置 `APP_ADMIN_TOKEN`，后端会在首次启动后自动生成，并写入 `docker-data/backend/admin_token.txt`。
+
+注意：
+
+- 根目录 `config.json` 作为“初始化模板”使用
+- 实际运行和前端保存后的配置文件在 `docker-data/backend/config.json`
+- 如果你更新了仓库里的 `config.json`，想重新覆盖运行配置，删除 `docker-data/backend/config.json` 后再重启容器即可
 
 ### 2) 启动
 
@@ -60,6 +66,7 @@ docker compose down
 ### 5) 持久化目录
 
 - 运行时数据：`docker-data/backend/`
+- 实际生效配置：`docker-data/backend/config.json`
 - 后端日志：`docker-data/backend/logs/`
 - 自动生成的登录 token：`docker-data/backend/admin_token.txt`
 
