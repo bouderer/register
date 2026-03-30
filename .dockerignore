@@ -1,0 +1,17 @@
+.git
+.gitignore
+.DS_Store
+.env
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+admin_token.txt
+logs
+output_fixed
+output_tokens
+docker-data
+tests
+frontend/node_modules
+frontend/dist
