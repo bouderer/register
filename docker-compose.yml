@@ -24,6 +24,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    networks:
+      - net
 
   frontend:
     build:
@@ -36,3 +38,9 @@ services:
         condition: service_healthy
     ports:
       - "${FRONTEND_PORT:-8080}:80"
+    networks:
+      - net
+
+networks:
+  net:
+    external: true
